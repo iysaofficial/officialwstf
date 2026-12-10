@@ -16,6 +16,8 @@ export const SERI = "WSTF";
 export const API = "https://api-dashboard.iysa.or.id";
 /** Logo cadangan selama edisi WSTF belum punya logo di dasbor. */
 export const LOGO_IYSA = `${API}/media/coreapps/lembaga/iysa-horizontal-20261115.png`;
+/** Logo tuan rumah = master mitra "Universitas Pancasila" di dasbor (Kemitraan › Master Data). */
+export const LOGO_TUAN_RUMAH = `${API}/api/public/v1/logo/master-mitra/a5476d03-9dee-428d-9480-4bc7dc0d4ffb`;
 
 /** `buka` | `belum` | `tutup` | `tak_diketahui` — togel yang memutuskan, tanggal hanya menjelaskan. */
 export function keadaanPendaftaran(id) {

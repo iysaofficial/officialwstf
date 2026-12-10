@@ -1,5 +1,5 @@
 import { Mail, MapPin, Instagram, Youtube, Globe, Phone } from "lucide-react";
-import { usePendaftaran, SERI } from "../lib/pendaftaran.js";
+import { usePendaftaran, SERI, LOGO_TUAN_RUMAH } from "../lib/pendaftaran.js";
 
 export default function Footer() {
   const { logo, identitas, guidebook } = usePendaftaran();
@@ -8,7 +8,10 @@ export default function Footer() {
     <footer className="kaki" id="contact">
       <div className="wadah kaki__kisi">
         <div>
-          <img src={logo} alt="" className="kaki__logo" />
+          <div className="kaki__logos">
+            <img src={logo} alt="" className="kaki__logo" />
+            <img src={LOGO_TUAN_RUMAH} alt="Universitas Pancasila" className="kaki__logo" />
+          </div>
           <p className="kaki__teks">
             {identitas?.nama ?? "World Science & Technology Fair"} — an international science and technology fair
             organised by the Indonesian Young Scientist Association at Universitas Pancasila, Jakarta.

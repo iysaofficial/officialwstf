@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Bell, ArrowRight } from "lucide-react";
-import { usePendaftaran, SERI } from "../lib/pendaftaran.js";
+import { usePendaftaran, SERI, LOGO_TUAN_RUMAH } from "../lib/pendaftaran.js";
 
 const MENU = [
   ["Home", "home"], ["About", "about"], ["Venue", "venue"],
@@ -23,7 +23,6 @@ export default function Navbar() {
   useEffect(() => { setTerbuka(false); }, [pathname]);
 
   const href = (id) => (diBeranda ? `#${id}` : `/#${id}`);
-  const tahun = identitas?.tahun ?? "2027";
 
   return (
     <header className={`nav ${tergulir ? "nav--gulir" : ""}`}>
@@ -31,10 +30,7 @@ export default function Navbar() {
         <Link to="/" className="nav__merek" aria-label={`${SERI} home`}>
           <img src={logo} alt={identitas?.nama ? `${identitas.nama} logo` : "IYSA logo"} className="nav__logo" />
           <span className="nav__garis" aria-hidden="true" />
-          <span className="nav__mitra">
-            <strong>{SERI} {tahun}</strong>
-            <small>Universitas Pancasila</small>
-          </span>
+          <img src={LOGO_TUAN_RUMAH} alt="Universitas Pancasila" className="nav__logo nav__logo--tuan" />
         </Link>
 
         <nav className="nav__menu" aria-label="Main">

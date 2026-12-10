@@ -42,6 +42,7 @@ img { max-width: 100%; display: block; }
 .nav__merek { display: flex; align-items: center; gap: .8rem; text-decoration: none; min-width: 0; }
 .nav__logo { height: 34px; width: auto; max-width: 150px; object-fit: contain; }
 .nav__garis { width: 1px; height: 30px; background: var(--garis); }
+.nav__logo--tuan { max-width: 160px; }
 .nav__mitra { display: flex; flex-direction: column; line-height: 1.15; }
 .nav__mitra strong { font: 700 .95rem "Plus Jakarta Sans", sans-serif; color: var(--tinta); }
 .nav__mitra small { font-size: .75rem; color: var(--teks); white-space: nowrap; }
@@ -52,7 +53,7 @@ img { max-width: 100%; display: block; }
 .nav__burger { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--garis); background: rgba(255,255,255,.8); color: var(--tinta); cursor: pointer; }
 .nav__laci { display: grid; padding: .5rem 1.25rem 1.25rem; background: rgba(255,255,255,.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--garis); }
 .nav__laci a { padding: .85rem .25rem; text-decoration: none; font-weight: 500; color: var(--tinta); border-bottom: 1px solid var(--garis); }
-@media (max-width: 479px) { .nav__garis, .nav__mitra small { display: none; } .nav__aksi .tombol { display: none; } }
+@media (max-width: 479px) { .nav__logo { height: 28px; } .nav__logo--tuan { max-width: 120px; } .nav__merek { gap: .55rem; } .nav__aksi .tombol { display: none; } }
 @media (min-width: 1100px) { .nav__menu { display: flex; } .nav__aksi { margin-left: .5rem; } .nav__burger, .nav__laci { display: none; } }
 
 /* Hero */
@@ -134,6 +135,7 @@ img { max-width: 100%; display: block; }
 .kaki { background: var(--tinta); color: #cbd5e1; padding: 64px 0 0; }
 .kaki__kisi { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .kaki__logo { height: 40px; width: auto; max-width: 170px; object-fit: contain; padding: .45rem .75rem; border-radius: 10px; background: #fff; }
+.kaki__logos { display: flex; flex-wrap: wrap; gap: .6rem; }
 .kaki__teks { font-size: .92rem; margin: 1rem 0 0; }
 .kaki h4 { color: #fff; font-size: 1rem; margin-bottom: 1rem; }
 .kaki__daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; font-size: .92rem; }
