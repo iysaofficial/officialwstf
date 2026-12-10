@@ -47,8 +47,9 @@ function Gedung({ g }) {
 
 export default function KotaJakarta() {
   const { jauh, dekat, jendela } = useMemo(() => {
-    const MONAS = [1100, 1262];
-    const jauh = deretGedung(7, T, 60, 165);
+    const MONAS = [1070, 1290];
+    // gedung jauh di belakang Monas dibuat rendah supaya tugunya bersih di langit
+    const jauh = deretGedung(7, T, 60, 165).map((g) => (g.x + g.w > 1120 && g.x < 1240 ? { ...g, h: Math.min(g.h, 70), y: T - Math.min(g.h, 70) } : g));
     const dekat = deretGedung(29, T, 26, 112, MONAS);
     const r = acak(101), jendela = [];
     for (const g of dekat) {
@@ -81,6 +82,24 @@ export default function KotaJakarta() {
           <stop offset="0" stopColor="rgba(155,126,214,.45)" />
           <stop offset="1" stopColor="rgba(155,126,214,0)" />
         </radialGradient>
+        <linearGradient id="monas-badan" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#f3e6d7" />
+          <stop offset=".55" stopColor="#cdbbe6" />
+          <stop offset="1" stopColor="#8f78bf" />
+        </linearGradient>
+        <linearGradient id="monas-sorot" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="rgba(243,230,215,.22)" />
+          <stop offset="1" stopColor="rgba(243,230,215,0)" />
+        </linearGradient>
+        <linearGradient id="monas-api" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff7b0" />
+          <stop offset=".5" stopColor="#e4ff3b" />
+          <stop offset="1" stopColor="#d9b21f" />
+        </linearGradient>
+        <radialGradient id="monas-pendar">
+          <stop offset="0" stopColor="rgba(228,255,59,.55)" />
+          <stop offset="1" stopColor="rgba(228,255,59,0)" />
+        </radialGradient>
       </defs>
 
       {/* pendar cahaya kota di kaki langit */}
@@ -88,14 +107,26 @@ export default function KotaJakarta() {
 
       <g fill="url(#kota-jauh)" opacity=".75">{jauh.map((g, i) => <Gedung key={i} g={g} />)}</g>
 
-      {/* Monas: pelataran, cawan lebar, tugu ramping, puncak, dan lidah api */}
-      <g fill="url(#kota-dekat)">
-        <rect x="1104" y="286" width="152" height="14" />
-        <path d="M1112 286 L1134 266 H1226 L1248 286 Z" />
-        <rect x="1138" y="260" width="84" height="7" rx="1" />
-        <path d="M1173 260 L1177.5 44 H1182.5 L1187 260 Z" />
-        <rect x="1170" y="37" width="20" height="7" rx="1" />
-        <path d="M1180 8 C1187 17 1190 25 1187 31 C1185 36 1175 36 1173 31 C1170 25 1173 17 1180 8 Z" fill="#e4ff3b" opacity=".95" />
+      {/* Monas (Tugu Monumen Nasional), diterangi lampu sorot seperti di malam hari:
+          pelataran bertangga, cawan yang melebar ke atas, tugu meruncing,
+          pelataran puncak, dan lidah api emas. */}
+      <g className="monas">
+        <path className="monas__sorot" d="M1150 300 L1168 60 L1192 60 L1210 300 Z" fill="url(#monas-sorot)" />
+        <circle cx="1180" cy="22" r="19" fill="url(#monas-pendar)" className="monas__pendar" />
+        <g fill="url(#monas-badan)">
+          <rect x="1086" y="292" width="188" height="8" />
+          <rect x="1098" y="285" width="164" height="8" />
+          <path d="M1120 285 L1104 258 H1256 L1240 285 Z" />
+          <rect x="1098" y="253" width="164" height="6" rx="1" />
+          <path d="M1168 253 L1174.5 56 H1185.5 L1192 253 Z" />
+          <path d="M1174 56 L1164 47 H1196 L1186 56 Z" />
+          <rect x="1162" y="43" width="36" height="5" rx="1" />
+          <path d="M1175 43 L1176.5 36 H1183.5 L1185 43 Z" />
+        </g>
+        {/* garis bayangan di sisi kanan tugu dan cawan: kesan bersudut */}
+        <path d="M1180 253 L1180 56 L1185.5 56 L1192 253 Z" fill="#1c1528" opacity=".28" />
+        <path d="M1180 285 L1180 258 H1256 L1240 285 Z" fill="#1c1528" opacity=".22" />
+        <path className="monas__api" d="M1180 4 C1186 11 1192 18 1190 26 C1189 31 1186 35 1180 36 C1174 35 1171 31 1170 26 C1168 18 1174 11 1180 4 Z" fill="url(#monas-api)" />
       </g>
 
       <g fill="url(#kota-dekat)">{dekat.map((g, i) => <Gedung key={i} g={g} />)}</g>

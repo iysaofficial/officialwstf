@@ -283,5 +283,7 @@ img { display: block; max-width: 100%; }
 .kota { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(200px, calc(100vw * 300 / 1440)); pointer-events: none; }
 .kota__jendela rect { fill: #e4ff3b; opacity: .55; }
 .kota__jendela .kedip { animation: kedip 5.5s ease-in-out infinite; }
+.monas__pendar { transform-origin: 1180px 22px; transform-box: view-box; animation: pendar 4s ease-in-out infinite; }
+@keyframes pendar { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes kedip { 0%, 100% { opacity: .55; } 45% { opacity: .08; } 55% { opacity: .08; } }
-.hero { padding-bottom: max(170px, calc(100vw * 300 / 1440 * .82)); }
+.hero { padding-bottom: max(216px, calc(100vw * 300 / 1440 + 20px)); }
