@@ -1,60 +1,111 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Bell, ArrowRight } from "lucide-react";
-import { usePendaftaran, SERI, LOGO_TUAN_RUMAH } from "../lib/pendaftaran.js";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { usePendaftaran, itemPublikasi, SERI } from "../lib/pendaftaran.js";
 
+/** Menu mengikuti situs WASISC: Home, About, List of Winners, Curation, Certificates, Media, Gallery. */
 const MENU = [
-  ["Home", "home"], ["About", "about"], ["Venue", "venue"],
-  ["Categories", "categories"], ["Timeline", "timeline"], ["Contact", "contact"],
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "List of Winners", to: "/winners" },
+  { label: "Curation", to: "/curation" },
+  { label: "Certificates", to: "/certificates" },
 ];
 
+function Turun({ label, items, aktif, setAktif }) {
+  const ref = useRef(null);
+  const buka = aktif === label;
+  useEffect(() => {
+    if (!buka) return;
+    const luar = (e) => { if (!ref.current?.contains(e.target)) setAktif(null); };
+    const esc = (e) => { if (e.key === "Escape") setAktif(null); };
+    document.addEventListener("mousedown", luar); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", luar); document.removeEventListener("keydown", esc); };
+  }, [buka, setAktif]);
+  return (
+    <div className="turun" ref={ref} onMouseEnter={() => setAktif(label)} onMouseLeave={() => setAktif(null)}>
+      <button type="button" className={`nav__tautan ${buka ? "is-aktif" : ""}`} aria-expanded={buka} onClick={() => setAktif(buka ? null : label)}>
+        {label} <ChevronDown size={15} className={buka ? "putar" : ""} />
+      </button>
+      {buka && (
+        <div className="turun__panel">
+          {items.map((it) =>
+            it.luar ? (
+              <a key={it.label} href={it.href} target="_blank" rel="noreferrer" onClick={() => setAktif(null)}>{it.label} <ArrowUpRight size={14} /></a>
+            ) : (
+              <Link key={it.label} to={it.href} onClick={() => setAktif(null)}>{it.label}</Link>
+            )
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Navbar() {
-  const { logo, keadaan, guidebook, identitas } = usePendaftaran();
-  const [terbuka, setTerbuka] = useState(false);
-  const [tergulir, setTergulir] = useState(false);
+  const { logo, keadaan, publikasi, identitas } = usePendaftaran();
+  const [laci, setLaci] = useState(false);
+  const [aktif, setAktif] = useState(null);
+  const [gulir, setGulir] = useState(false);
   const { pathname } = useLocation();
-  const diBeranda = pathname === "/";
+  const tahun = identitas?.tahun ?? "2027";
 
   useEffect(() => {
-    const f = () => setTergulir(window.scrollY > 12);
+    const f = () => setGulir(window.scrollY > 16);
     f(); window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  useEffect(() => { setTerbuka(false); }, [pathname]);
+  useEffect(() => { setLaci(false); setAktif(null); }, [pathname]);
+  useEffect(() => { document.documentElement.classList.toggle("kunci-gulir", laci); }, [laci]);
 
-  const href = (id) => (diBeranda ? `#${id}` : `/#${id}`);
+  const rilis = itemPublikasi(publikasi, "pressRelease");
+  const media = [
+    { label: "News", href: "/news" },
+    ...rilis.map((r) => ({ label: r.judul || `Press Release ${tahun}`, href: r.link, luar: true })),
+  ];
+  const galeri = [{ label: "Photo Gallery", href: "/gallery" }];
+
+  const tombolDaftar =
+    keadaan === "buka" ? (
+      <Link to="/homeregist" className="tombol tombol--isi">Register Now</Link>
+    ) : (
+      <span className="tombol tombol--isi is-mati" aria-disabled="true">
+        {keadaan === "tutup" ? "Registration Closed" : `Coming Soon ${tahun}`}
+      </span>
+    );
 
   return (
-    <header className={`nav ${tergulir ? "nav--gulir" : ""}`}>
-      <div className="nav__isi wadah">
-        <Link to="/" className="nav__merek" aria-label={`${SERI} home`}>
-          <img src={logo} alt={identitas?.nama ? `${identitas.nama} logo` : "IYSA logo"} className="nav__logo" />
-          <span className="nav__garis" aria-hidden="true" />
-          <img src={LOGO_TUAN_RUMAH} alt="Universitas Pancasila" className="nav__logo nav__logo--tuan" />
+    <header className={`nav ${gulir ? "nav--gulir" : ""}`}>
+      <div className="nav__pil kaca">
+        <Link to="/" className="nav__merek" aria-label={`${SERI} ${tahun} — home`}>
+          <img src={logo} alt={`${SERI} ${tahun}`} />
         </Link>
 
         <nav className="nav__menu" aria-label="Main">
-          {MENU.map(([label, id]) => <a key={id} href={href(id)}>{label}</a>)}
-          {guidebook && <a href={guidebook.url} data-iysa-panduan={SERI} target="_blank" rel="noreferrer">Guidebook</a>}
+          {MENU.map((m) => (
+            <NavLink key={m.to} to={m.to} end={m.to === "/"} className={({ isActive }) => `nav__tautan ${isActive ? "is-kini" : ""}`}>{m.label}</NavLink>
+          ))}
+          <Turun label="Media" items={media} aktif={aktif} setAktif={setAktif} />
+          <Turun label="Gallery" items={galeri} aktif={aktif} setAktif={setAktif} />
         </nav>
 
-        <div className="nav__aksi">
-          {keadaan === "buka" ? (
-            <Link to="/homeregist" className="tombol tombol--utama tombol--kecil">Register <ArrowRight size={16} /></Link>
-          ) : (
-            <a href={href("notify")} className="tombol tombol--utama tombol--kecil"><Bell size={16} /> Get Notified</a>
-          )}
-          <button className="nav__burger" onClick={() => setTerbuka((v) => !v)} aria-expanded={terbuka} aria-label="Menu">
-            {terbuka ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+        <div className="nav__cta">{tombolDaftar}</div>
+
+        <button className="nav__burger" onClick={() => setLaci((v) => !v)} aria-expanded={laci} aria-label="Menu">
+          {laci ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
 
-      {terbuka && (
-        <nav className="nav__laci" aria-label="Mobile">
-          {MENU.map(([label, id]) => <a key={id} href={href(id)} onClick={() => setTerbuka(false)}>{label}</a>)}
-          {guidebook && <a href={guidebook.url} data-iysa-panduan={SERI} target="_blank" rel="noreferrer">Guidebook</a>}
-          {guidebook && <a href={guidebook.url} data-iysa-panduan={SERI} data-iysa-panduan-jenis="tnc" target="_blank" rel="noreferrer">Terms &amp; Conditions</a>}
+      {laci && (
+        <nav className="laci" aria-label="Mobile">
+          {MENU.map((m) => <Link key={m.to} to={m.to}>{m.label}</Link>)}
+          <span className="laci__judul">Media</span>
+          {media.map((it) => it.luar
+            ? <a key={it.label} href={it.href} target="_blank" rel="noreferrer" className="laci__anak">{it.label}</a>
+            : <Link key={it.label} to={it.href} className="laci__anak">{it.label}</Link>)}
+          <span className="laci__judul">Gallery</span>
+          {galeri.map((it) => <Link key={it.label} to={it.href} className="laci__anak">{it.label}</Link>)}
+          <div className="laci__cta">{tombolDaftar}</div>
         </nav>
       )}
     </header>
