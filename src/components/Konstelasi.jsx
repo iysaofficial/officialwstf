@@ -22,6 +22,13 @@ export default function Konstelasi() {
         r: Math.random() * 1.6 + 0.8,
       }));
     };
+    // warna dari CSS (--konst-garis "r,g,b", --konst-titik), jadi ikut mode terang/gelap
+    let garis = "214,200,240", warnaTitik = "rgba(228,255,59,0.75)";
+    const bacaWarna = () => {
+      const cs = getComputedStyle(kanvas);
+      garis = cs.getPropertyValue("--konst-garis").trim() || garis;
+      warnaTitik = cs.getPropertyValue("--konst-titik").trim() || warnaTitik;
+    };
     const gambar = () => {
       ctx.clearRect(0, 0, lebar, tinggi);
       for (let i = 0; i < titik.length; i++) {
@@ -30,14 +37,14 @@ export default function Konstelasi() {
           const b = titik[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(214,200,240,${0.22 * (1 - d / 130)})`;
+            ctx.strokeStyle = `rgba(${garis},${0.22 * (1 - d / 130)})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
       }
       for (const p of titik) {
-        ctx.fillStyle = "rgba(228,255,59,0.75)";
+        ctx.fillStyle = warnaTitik;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     };
@@ -53,13 +60,15 @@ export default function Konstelasi() {
       bingkai = requestAnimationFrame(langkah);
     };
 
-    ukur(); gambar();
+    bacaWarna(); ukur(); gambar();
+    const mo = new MutationObserver(() => { bacaWarna(); gambar(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
     if (!diam) bingkai = requestAnimationFrame(langkah);
     const io = new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; });
     io.observe(kanvas);
     const ro = new ResizeObserver(() => { ukur(); gambar(); });
     ro.observe(kanvas);
-    return () => { cancelAnimationFrame(bingkai); io.disconnect(); ro.disconnect(); };
+    return () => { cancelAnimationFrame(bingkai); io.disconnect(); ro.disconnect(); mo.disconnect(); };
   }, []);
   return <canvas ref={ref} className="konstelasi" aria-hidden="true" />;
 }

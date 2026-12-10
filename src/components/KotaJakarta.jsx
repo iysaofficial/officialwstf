@@ -71,21 +71,21 @@ export default function KotaJakarta() {
     <svg className="kota" viewBox={`0 0 ${L} ${T}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="kota-jauh" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a2d57" />
-          <stop offset="1" stopColor="#261d3a" />
+          <stop offset="0" style={{ stopColor: "var(--kota-jauh-1, #3a2d57)" }} />
+          <stop offset="1" style={{ stopColor: "var(--kota-jauh-2, #261d3a)" }} />
         </linearGradient>
         <linearGradient id="kota-dekat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1a1426" />
-          <stop offset="1" stopColor="#120d1c" />
+          <stop offset="0" style={{ stopColor: "var(--kota-dekat-1, #1a1426)" }} />
+          <stop offset="1" style={{ stopColor: "var(--kota-dekat-2, #120d1c)" }} />
         </linearGradient>
         <radialGradient id="kota-cahaya" cx="0.55" cy="1" r="0.75">
-          <stop offset="0" stopColor="rgba(155,126,214,.45)" />
+          <stop offset="0" style={{ stopColor: "var(--kota-pendar, rgba(155,126,214,.45))" }} />
           <stop offset="1" stopColor="rgba(155,126,214,0)" />
         </radialGradient>
         <linearGradient id="monas-badan" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#f3e6d7" />
-          <stop offset=".55" stopColor="#cdbbe6" />
-          <stop offset="1" stopColor="#8f78bf" />
+          <stop offset="0" style={{ stopColor: "var(--monas-1, #f3e6d7)" }} />
+          <stop offset=".55" style={{ stopColor: "var(--monas-2, #cdbbe6)" }} />
+          <stop offset="1" style={{ stopColor: "var(--monas-3, #8f78bf)" }} />
         </linearGradient>
         <linearGradient id="monas-sorot" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="rgba(243,230,215,.22)" />

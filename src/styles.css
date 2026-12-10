@@ -287,3 +287,92 @@ img { display: block; max-width: 100%; }
 @keyframes pendar { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes kedip { 0%, 100% { opacity: .55; } 45% { opacity: .08; } 55% { opacity: .08; } }
 .hero { padding-bottom: max(216px, calc(100vw * 300 / 1440 + 20px)); }
+
+/* ══ Mode terang / gelap ═══════════════════════════════════════
+   data-tema di <html> dipasang skrip di index.html sebelum halaman digambar.
+   Terang: hero pagi (beige → lavender), siluet ungu, Monas gelap di langit terang.
+   Gelap : hero malam (Monas disorot) dan seluruh halaman gelap. */
+
+/* tombol ganti tema di pil navbar */
+.nav__tema { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(28,21,40,.06); color: var(--tinta); cursor: pointer; transition: background .2s, transform .3s; }
+.nav__tema:hover { background: rgba(155,126,214,.18); }
+.nav__tema:active { transform: rotate(-20deg) scale(.94); }
+.nav__burger { margin-left: 0; }
+@media (max-width: 1119px) { .nav__tema { margin-left: auto; } }
+
+/* ── Terang ── */
+:root[data-tema="terang"] {
+  --konst-garis: 95,69,163;
+  --konst-titik: rgba(155,126,214,.85);
+  --kota-jauh-1: #d8cdea; --kota-jauh-2: #cbbde4;
+  --kota-dekat-1: #8c74c4; --kota-dekat-2: #6f57ad;
+  --kota-pendar: rgba(228,255,59,.35);
+  --monas-1: #2d2244; --monas-2: #4a3a72; --monas-3: #6d56a8;
+}
+:root[data-tema="terang"] :is(.hero, .kepala-hal) { color: var(--teks);
+  background:
+    radial-gradient(38rem 26rem at 82% 18%, rgba(155,126,214,.32), transparent 70%),
+    radial-gradient(34rem 24rem at 12% 88%, rgba(228,255,59,.32), transparent 70%),
+    linear-gradient(180deg, #faf4ec 0%, #f3e6d7 55%, #ece0f3 100%); }
+:root[data-tema="terang"] :is(.hero h1, .kepala-hal h1) { color: var(--tinta); }
+:root[data-tema="terang"] .hero h1 span { color: var(--ungu-tua); }
+:root[data-tema="terang"] :is(.hero__lokasi, .kepala-hal .label) { color: var(--ungu-tua); }
+:root[data-tema="terang"] .hero .kaca { background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5)); border-color: rgba(255,255,255,.85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 18px rgba(255,255,255,.3), 0 14px 34px -16px rgba(95,69,163,.35); }
+:root[data-tema="terang"] .hero .kaca::before { background: radial-gradient(120% 60% at 30% -10%, rgba(255,255,255,.6), transparent 55%); }
+:root[data-tema="terang"] .fakta dt { color: var(--redup); }
+:root[data-tema="terang"] .fakta dd { color: var(--tinta); }
+:root[data-tema="terang"] .fakta div + div { border-color: rgba(28,21,40,.1); }
+:root[data-tema="terang"] .hero .tombol--kaca { color: var(--tinta); }
+:root[data-tema="terang"] .tombol--terang { box-shadow: inset 0 -2px 0 rgba(28,21,40,.1), 0 8px 22px -10px rgba(95,69,163,.45); }
+:root[data-tema="terang"] .tombol--terang.is-mati { color: var(--ungu-tua); background: rgba(155,126,214,.16); box-shadow: inset 0 0 0 1px rgba(155,126,214,.5); }
+:root[data-tema="terang"] .kota__jendela rect { fill: #faf4ec; opacity: .35; }
+:root[data-tema="terang"] .monas__sorot { opacity: 0; }
+
+/* ── Gelap ── */
+:root[data-tema="gelap"] {
+  color-scheme: dark;
+  --putih: #14101d;
+  --beige: #1d1729;
+  --latar: #19131f;
+  --tinta: #f4eefb;
+  --teks: #c9bfd9;
+  --redup: #9a8db2;
+  --garis: #33293f;
+  --ungu-tua: #c3b1ea;
+  --gelap: #0f0b16;
+  --konst-garis: 214,200,240;
+  --konst-titik: rgba(228,255,59,.75);
+}
+:root[data-tema="gelap"] .kaca { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border-color: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05), 0 18px 40px -18px rgba(0,0,0,.6); }
+:root[data-tema="gelap"] .kaca::before { background: radial-gradient(120% 60% at 30% -10%, rgba(255,255,255,.1), transparent 55%); }
+:root[data-tema="gelap"] .hero .kaca { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border-color: rgba(255,255,255,.24); }
+/* navbar */
+:root[data-tema="gelap"] .nav__pil, :root[data-tema="gelap"] .nav--gulir .nav__pil { background: linear-gradient(180deg, rgba(36,28,52,.92), rgba(24,18,36,.86)); }
+:root[data-tema="gelap"] .nav--gulir .nav__pil { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 16px 40px -16px rgba(0,0,0,.7); }
+:root[data-tema="gelap"] .nav__merek { padding: .3rem .7rem; border-radius: 999px; background: #fff; }
+:root[data-tema="gelap"] .nav--gulir .nav__merek img { height: 26px; }
+:root[data-tema="gelap"] :is(.nav__tautan:hover, .nav__tautan.is-aktif, .nav__burger, .nav__tema, .turun__panel a:hover, .laci a:hover) { background: rgba(255,255,255,.08); }
+:root[data-tema="gelap"] .nav__tautan.is-kini { background: rgba(155,126,214,.2); }
+:root[data-tema="gelap"] :is(.turun__panel, .laci) { background: #1f1830; border-color: rgba(255,255,255,.08); box-shadow: 0 18px 40px -16px rgba(0,0,0,.7); }
+/* isi halaman */
+:root[data-tema="gelap"] .seksi--latar { border-color: var(--garis); }
+:root[data-tema="gelap"] .seksi--latar#organized-by { background:
+  linear-gradient(rgba(155,126,214,.06) 1px, transparent 1px) 0 0 / 32px 32px,
+  linear-gradient(90deg, rgba(155,126,214,.06) 1px, transparent 1px) 0 0 / 32px 32px,
+  radial-gradient(30rem 16rem at 20% 50%, rgba(228,255,59,.08), transparent 70%),
+  radial-gradient(30rem 16rem at 80% 50%, rgba(155,126,214,.14), transparent 70%), var(--latar); }
+/* logo penyelenggara berwarna gelap: plat tetap terang supaya terbaca */
+:root[data-tema="gelap"] .penyelenggara__plat { background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(243,230,215,.88)); }
+:root[data-tema="gelap"] .penyelenggara__plat figcaption, :root[data-tema="gelap"] .penyelenggara__plat:hover figcaption { color: #1c1528; }
+:root[data-tema="gelap"] .kosong { border-color: var(--garis); }
+:root[data-tema="gelap"] .tabel td { border-color: var(--garis); }
+:root[data-tema="gelap"] .pilih-tahun button { background: var(--beige); color: var(--tinta); }
+:root[data-tema="gelap"] .pilih-tahun .is-kini { background: var(--lemon); border-color: var(--lemon); color: #1c1528; }
+:root[data-tema="gelap"] .kaki { border-top: 1px solid var(--garis); }
+:root[data-tema="gelap"] .tombol--isi.is-mati { background: rgba(155,126,214,.22); }
+@media (max-width: 640px) { :root[data-tema="gelap"] .tabel tr { border-color: var(--garis); } }
+
+/* peralihan tema halus (warna saja) */
+body, .seksi, .kaki { transition-property: background-color, color, border-color; transition-duration: .3s; }

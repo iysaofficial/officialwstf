@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Sun, Moon } from "lucide-react";
 import { usePendaftaran, itemPublikasi, SERI } from "../lib/pendaftaran.js";
+import { useTema } from "../lib/tema.js";
 
 /** Menu mengikuti situs WASISC: Home, About, List of Winners, Curation, Certificates, Media, Gallery. */
 const MENU = [
@@ -43,6 +44,7 @@ function Turun({ label, items, aktif, setAktif }) {
 }
 
 export default function Navbar() {
+  const [tema, gantiTema] = useTema();
   const { logo, keadaan, publikasi, identitas } = usePendaftaran();
   const [laci, setLaci] = useState(false);
   const [aktif, setAktif] = useState(null);
@@ -102,6 +104,11 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__cta">{tombolDaftar}</div>
+
+        <button type="button" className="nav__tema" onClick={gantiTema}
+          aria-label={tema === "gelap" ? "Switch to light mode" : "Switch to dark mode"} title={tema === "gelap" ? "Light mode" : "Dark mode"}>
+          {tema === "gelap" ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
 
         <button className="nav__burger" onClick={() => setLaci((v) => !v)} aria-expanded={laci} aria-label="Menu">
           {laci ? <X size={22} /> : <Menu size={22} />}
