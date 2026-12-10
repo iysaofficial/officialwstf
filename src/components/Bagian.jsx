@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Plus } from "lucide-react";
 import { usePendaftaran, formatTanggal, SERI, LOGO_IYSA, LOGO_TUAN_RUMAH } from "../lib/pendaftaran.js";
 import Konstelasi from "./Konstelasi.jsx";
+import KotaJakarta from "./KotaJakarta.jsx";
 
 export function Hero() {
   const { identitas, keadaan, guidebook } = usePendaftaran();
@@ -20,6 +21,7 @@ export function Hero() {
   return (
     <section className="hero" id="home">
       <Konstelasi />
+      <KotaJakarta />
       <div className="wadah hero__isi">
         <p className="hero__lokasi">Jakarta, Indonesia · {tahun}</p>
         <h1>World Science &amp; Technology Fair <span>{SERI} {tahun}</span></h1>

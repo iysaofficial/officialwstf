@@ -277,3 +277,11 @@ img { display: block; max-width: 100%; }
   .penyelenggara__plat:hover figcaption { color: var(--ungu-tua); }
 }
 @media (prefers-reduced-motion: reduce) { .penyelenggara__plat { transform: none !important; } }
+
+/* ── Siluet Jakarta di dasar hero ─────────────────────────────── */
+/* Setinggi rasio gambarnya, jadi tidak ada yang terpotong; di layar sempit tingginya dijaga dan sisi kanan (Monas) yang dipertahankan. */
+.kota { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: max(200px, calc(100vw * 300 / 1440)); pointer-events: none; }
+.kota__jendela rect { fill: #e4ff3b; opacity: .55; }
+.kota__jendela .kedip { animation: kedip 5.5s ease-in-out infinite; }
+@keyframes kedip { 0%, 100% { opacity: .55; } 45% { opacity: .08; } 55% { opacity: .08; } }
+.hero { padding-bottom: max(170px, calc(100vw * 300 / 1440 * .82)); }
