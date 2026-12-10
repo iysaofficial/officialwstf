@@ -260,3 +260,20 @@ img { display: block; max-width: 100%; }
 /* garis lemon tipis di bawah pil saat ringkas: penanda halaman sedang digulir */
 .nav__pil::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 0; height: 2px; border-radius: 2px; background: var(--lemon); transform: translateX(-50%); transition: width .5s cubic-bezier(.22,.9,.24,1); }
 .nav--gulir .nav__pil::after { width: 64px; }
+
+/* ── Plat penyelenggara: kaca yang merespons kursor ───────────── */
+.penyelenggara { perspective: 1100px; }
+.penyelenggara__plat { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.22,.9,.24,1), box-shadow .4s ease; cursor: default; }
+.penyelenggara__plat img { transition: transform .5s cubic-bezier(.22,.9,.24,1), filter .4s ease; }
+.penyelenggara__plat figcaption { transition: color .3s ease; }
+/* pantulan cahaya mengikuti kursor */
+.penyelenggara__plat::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(22rem 16rem at var(--mx) var(--my), rgba(255,255,255,.75), rgba(228,255,59,.16) 38%, transparent 62%); mix-blend-mode: soft-light; }
+@media (hover: hover) and (pointer: fine) {
+  .penyelenggara__plat:hover { transition: transform .12s linear, box-shadow .4s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(228,255,59,.55), 0 26px 50px -22px rgba(95,69,163,.45); }
+  .penyelenggara__plat:hover::after { opacity: 1; }
+  .penyelenggara__plat:hover img { transform: translateY(-4px); filter: drop-shadow(0 12px 14px rgba(28,21,40,.16)); }
+  .penyelenggara__plat:hover figcaption { color: var(--ungu-tua); }
+}
+@media (prefers-reduced-motion: reduce) { .penyelenggara__plat { transform: none !important; } }

@@ -78,6 +78,26 @@ export function Tentang() {
   );
 }
 
+/** Plat kaca yang miring ke arah kursor; pantulan cahaya mengikuti posisi kursor. Hanya untuk mouse/trackpad. */
+function PlatSentuh({ nama, logo }) {
+  const gerak = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const el = e.currentTarget, r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--mx", `${x * 100}%`);
+    el.style.setProperty("--my", `${y * 100}%`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 4}deg`);
+  };
+  const lepas = (e) => { for (const v of ["--rx", "--ry"]) e.currentTarget.style.setProperty(v, "0deg"); };
+  return (
+    <figure className="penyelenggara__plat kaca" onPointerMove={gerak} onPointerLeave={lepas}>
+      <img src={logo} alt={nama} loading="lazy" />
+      <figcaption>{nama}</figcaption>
+    </figure>
+  );
+}
+
 export function Penyelenggara() {
   const daftar = [
     { nama: "Indonesian Young Scientist Association", logo: LOGO_IYSA },
@@ -88,12 +108,7 @@ export function Penyelenggara() {
       <div className="wadah">
         <p className="label">Organized by</p>
         <div className="penyelenggara">
-          {daftar.map((o) => (
-            <figure key={o.nama} className="penyelenggara__plat kaca">
-              <img src={o.logo} alt={o.nama} loading="lazy" />
-              <figcaption>{o.nama}</figcaption>
-            </figure>
-          ))}
+          {daftar.map((o) => <PlatSentuh key={o.nama} {...o} />)}
         </div>
       </div>
     </section>
