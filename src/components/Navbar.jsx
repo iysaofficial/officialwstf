@@ -47,13 +47,25 @@ export default function Navbar() {
   const [laci, setLaci] = useState(false);
   const [aktif, setAktif] = useState(null);
   const [gulir, setGulir] = useState(false);
+  const [sembunyi, setSembunyi] = useState(false);
   const { pathname } = useLocation();
   const tahun = identitas?.tahun ?? "2027";
 
+  // Turun: pil menyempit, lalu meluncur sembunyi setelah lewat hero. Naik: muncul lagi. Puncak: lebar semula.
   useEffect(() => {
-    const f = () => setGulir(window.scrollY > 16);
-    f(); window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
+    let lalu = window.scrollY, antre = false;
+    const f = () => {
+      antre = false;
+      const y = window.scrollY, beda = y - lalu;
+      setGulir(y > 24);
+      if (y < 120) setSembunyi(false);
+      else if (beda > 8) setSembunyi(true);
+      else if (beda < -8) setSembunyi(false);
+      if (Math.abs(beda) > 8 || y < 120) lalu = y;
+    };
+    const tiap = () => { if (!antre) { antre = true; requestAnimationFrame(f); } };
+    f(); window.addEventListener("scroll", tiap, { passive: true });
+    return () => window.removeEventListener("scroll", tiap);
   }, []);
   useEffect(() => { setLaci(false); setAktif(null); }, [pathname]);
   useEffect(() => { document.documentElement.classList.toggle("kunci-gulir", laci); }, [laci]);
@@ -75,7 +87,7 @@ export default function Navbar() {
     );
 
   return (
-    <header className={`nav ${gulir ? "nav--gulir" : ""}`}>
+    <header className={`nav ${gulir ? "nav--gulir" : ""} ${sembunyi && !laci && !aktif ? "nav--sembunyi" : ""}`}>
       <div className="nav__pil kaca">
         <Link to="/" className="nav__merek" aria-label={`${SERI} ${tahun} — home`}>
           <img src={logo} alt={`${SERI} ${tahun}`} />

@@ -5,7 +5,7 @@ import { usePendaftaran, formatTanggal, SERI, LOGO_IYSA, LOGO_TUAN_RUMAH } from 
 import Konstelasi from "./Konstelasi.jsx";
 
 export function Hero() {
-  const { logo, identitas, keadaan, guidebook } = usePendaftaran();
+  const { identitas, keadaan, guidebook } = usePendaftaran();
   const tahun = identitas?.tahun ?? "2027";
   const tanggal = identitas?.mulai
     ? `${formatTanggal(identitas.mulai)}${identitas.selesai && identitas.selesai !== identitas.mulai ? ` – ${formatTanggal(identitas.selesai)}` : ""}`
@@ -21,7 +21,6 @@ export function Hero() {
     <section className="hero" id="home">
       <Konstelasi />
       <div className="wadah hero__isi">
-        <span className="hero__plat kaca"><img src={logo} alt={`${SERI} ${tahun}`} /></span>
         <p className="hero__lokasi">Jakarta, Indonesia · {tahun}</p>
         <h1>World Science &amp; Technology Fair <span>{SERI} {tahun}</span></h1>
         <p className="hero__lead">

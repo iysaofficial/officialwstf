@@ -30,14 +30,14 @@ export default function Konstelasi() {
           const b = titik[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < 130) {
-            ctx.strokeStyle = `rgba(186,214,245,${0.22 * (1 - d / 130)})`;
+            ctx.strokeStyle = `rgba(214,200,240,${0.22 * (1 - d / 130)})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
       }
       for (const p of titik) {
-        ctx.fillStyle = "rgba(125,211,252,0.7)";
+        ctx.fillStyle = "rgba(228,255,59,0.75)";
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     };
