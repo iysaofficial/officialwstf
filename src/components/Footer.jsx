@@ -45,7 +45,7 @@ export default function Footer() {
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:info@iysa.or.id">info@iysa.or.id</a></li>
+            <li><a href="mailto:wstfofficial@gmail.com">wstfofficial@gmail.com</a></li>
             <li><a href="https://wa.me/6288213248890" target="_blank" rel="noreferrer">+62 882-1324-8890 (WhatsApp)</a></li>
             <li>Universitas Pancasila, Jl. Lenteng Agung Raya No. 56, Jagakarsa, South Jakarta 12640, Indonesia</li>
           </ul>

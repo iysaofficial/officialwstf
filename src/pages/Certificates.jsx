@@ -13,7 +13,7 @@ export default function Certificates() {
         <div className="wadah">
           <Kosong judul={`Certificates for WSTF ${tahun} are not issued yet`}>
             Once issued, sign in with the account you used to register to download your certificate. Questions:
-            {" "}<a href="mailto:info@iysa.or.id">info@iysa.or.id</a>.
+            {" "}<a href="mailto:wstfofficial@gmail.com">wstfofficial@gmail.com</a>.
           </Kosong>
         </div>
       </section>

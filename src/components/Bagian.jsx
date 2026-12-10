@@ -205,7 +205,7 @@ export function Tanya() {
         <div>
           <p className="label">FAQ</p>
           <h2>Frequently asked questions</h2>
-          <p className="catatan">Something else? Email <a href="mailto:info@iysa.or.id">info@iysa.or.id</a>.</p>
+          <p className="catatan">Something else? Email <a href="mailto:wstfofficial@gmail.com">wstfofficial@gmail.com</a>.</p>
         </div>
         <div className="faq">
           {FAQ.map(([q, a]) => (
