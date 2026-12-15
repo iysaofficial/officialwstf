@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="kaki" id="contact">
       <div className="wadah kaki__kisi">
-        <div className="kaki__merek">
+        <div className="kaki__merek" data-muncul="naik" style={{ "--urutan": 0 }}>
           <span className="kaki__plat"><img src={logo} alt={`${SERI} ${tahun}`} /></span>
           <p>World Science &amp; Technology Fair {tahun}. Organised by the Indonesian Young Scientist Association and Universitas Pancasila, Jakarta.</p>
           <div className="kaki__sosial">
@@ -16,7 +16,7 @@ export default function Footer() {
             <a href="https://www.youtube.com/@IYSAOfficial" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={18} /></a>
           </div>
         </div>
-        <div>
+        <div data-muncul="naik" style={{ "--urutan": 1 }}>
           <h4>Quick Links</h4>
           <ul>
             <li><Link to="/">Home</Link></li>
@@ -27,7 +27,7 @@ export default function Footer() {
             <li><Link to="/news">News</Link></li>
           </ul>
         </div>
-        <div>
+        <div data-muncul="naik" style={{ "--urutan": 2 }}>
           <h4>Resources</h4>
           <ul>
             {guidebook ? (
@@ -42,7 +42,7 @@ export default function Footer() {
             <li><Link to="/gallery">Photo Gallery</Link></li>
           </ul>
         </div>
-        <div>
+        <div data-muncul="naik" style={{ "--urutan": 3 }}>
           <h4>Contact</h4>
           <ul>
             <li><a href="mailto:wstfofficial@gmail.com">wstfofficial@gmail.com</a></li>

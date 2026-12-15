@@ -20,11 +20,14 @@ export function Hero() {
 
   return (
     <section className="hero" id="home">
+      <div className="hero__aurora" aria-hidden="true">
+        <span className="hero__kisi" />
+      </div>
       <Konstelasi />
       <KotaJakarta />
       <div className="wadah hero__isi">
         <p className="hero__lokasi">Jakarta, Indonesia · {tahun}</p>
-        <h1>World Science &amp; Technology Fair <span>{SERI} {tahun}</span></h1>
+        <h1>World Science &amp; Technology Fair</h1>
         <p className="hero__lead">
           An international fair where students present research and inventions in science and technology to a
           panel of judges, hosted at Universitas Pancasila.
@@ -59,11 +62,11 @@ export function Tentang() {
   return (
     <section className="seksi" id="about">
       <div className="wadah dua">
-        <div>
+        <div data-muncul="kiri">
           <p className="label">About</p>
           <h2>A fair for young scientists, judged by researchers</h2>
         </div>
-        <div className="prosa">
+        <div className="prosa" data-muncul="kanan">
           <p>
             The World Science &amp; Technology Fair (WSTF) gives students a place to show what they have built and
             tested — a research question, a working prototype, a field study — and to defend it in front of
@@ -81,20 +84,28 @@ export function Tentang() {
 }
 
 /** Plat kaca yang miring ke arah kursor; pantulan cahaya mengikuti posisi kursor. Hanya untuk mouse/trackpad. */
-function PlatSentuh({ nama, logo }) {
+function PlatSentuh({ nama, logo, urutan = 0 }) {
   const gerak = (e) => {
     if (e.pointerType !== "mouse") return;
     const el = e.currentTarget, r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     el.style.setProperty("--mx", `${x * 100}%`);
     el.style.setProperty("--my", `${y * 100}%`);
-    el.style.setProperty("--ry", `${(x - 0.5) * 5}deg`);
-    el.style.setProperty("--rx", `${(0.5 - y) * 4}deg`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 6}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
   };
   const lepas = (e) => { for (const v of ["--rx", "--ry"]) e.currentTarget.style.setProperty(v, "0deg"); };
   return (
-    <figure className="penyelenggara__plat kaca" onPointerMove={gerak} onPointerLeave={lepas}>
-      <img src={logo} alt={nama} loading="lazy" />
+    <figure
+      className="penyelenggara__plat kaca"
+      data-muncul="skala"
+      style={{ "--urutan": urutan }}
+      onPointerMove={gerak}
+      onPointerLeave={lepas}
+    >
+      <span className="penyelenggara__bingkai">
+        <img src={logo} alt={nama} loading="lazy" />
+      </span>
       <figcaption>{nama}</figcaption>
     </figure>
   );
@@ -108,9 +119,9 @@ export function Penyelenggara() {
   return (
     <section className="seksi seksi--latar" id="organized-by">
       <div className="wadah">
-        <p className="label">Organized by</p>
+        <p className="label" data-muncul="naik">Organized by</p>
         <div className="penyelenggara">
-          {daftar.map((o) => <PlatSentuh key={o.nama} {...o} />)}
+          {daftar.map((o, i) => <PlatSentuh key={o.nama} {...o} urutan={i} />)}
         </div>
       </div>
     </section>
@@ -134,14 +145,14 @@ export function Kategori() {
   return (
     <section className="seksi" id="categories">
       <div className="wadah">
-        <div className="kepala-seksi">
+        <div className="kepala-seksi" data-muncul="naik">
           <p className="label">Categories</p>
           <h2>Competition categories</h2>
         </div>
         {kategori.length ? (
           <ol className="kategori">
             {kategori.map((k, i) => (
-              <li key={k.id ?? k.nama}>
+              <li key={k.id ?? k.nama} className="kaca" data-muncul="naik" style={{ "--urutan": i }}>
                 <span className="kategori__no">{String(i + 1).padStart(2, "0")}</span>
                 <span className="kategori__ikon"><IkonKategori nama={k.ikon} /></span>
                 <div>
@@ -152,7 +163,9 @@ export function Kategori() {
             ))}
           </ol>
         ) : (
-          <p className="catatan">The official categories will be announced together with the guidebook.</p>
+          <p className="catatan catatan--panel kaca" data-muncul="naik">
+            The official categories will be announced together with the guidebook.
+          </p>
         )}
       </div>
     </section>
@@ -165,12 +178,12 @@ export function Jadwal() {
   return (
     <section className="seksi seksi--latar" id="schedule">
       <div className="wadah">
-        <div className="kepala-seksi">
+        <div className="kepala-seksi" data-muncul="naik">
           <p className="label">Schedule</p>
           <h2>Timeline {tahun}</h2>
         </div>
         {jadwal.length ? (
-          <div className="tabel kaca">
+          <div className="tabel kaca" data-muncul="naik">
             <table>
               <thead><tr><th>Date</th><th>Activity</th><th>Location</th></tr></thead>
               <tbody>
@@ -185,7 +198,9 @@ export function Jadwal() {
             </table>
           </div>
         ) : (
-          <p className="catatan">Dates will be published once the schedule is confirmed.</p>
+          <p className="catatan catatan--panel kaca" data-muncul="naik">
+            Dates will be published once the schedule is confirmed.
+          </p>
         )}
       </div>
     </section>
@@ -204,15 +219,18 @@ export function Tanya() {
   return (
     <section className="seksi" id="faq">
       <div className="wadah dua">
-        <div>
+        <div className="faq__kepala" data-muncul="kiri">
           <p className="label">FAQ</p>
           <h2>Frequently asked questions</h2>
           <p className="catatan">Something else? Email <a href="mailto:wstfofficial@gmail.com">wstfofficial@gmail.com</a>.</p>
         </div>
         <div className="faq">
-          {FAQ.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}<Plus size={18} /></summary>
+          {FAQ.map(([q, a], i) => (
+            <details key={q} className="kaca" data-muncul="naik" style={{ "--urutan": i }}>
+              <summary>
+                <span>{q}</span>
+                <span className="faq__ikon" aria-hidden="true"><Plus size={17} /></span>
+              </summary>
               <p>{a}</p>
             </details>
           ))}

@@ -19,8 +19,8 @@ export function Curation() {
             <Kosong judul="No curation documents yet">Documents for WSTF 2027 will be published here once the edition has been curated.</Kosong>
           ) : (
             <ul className="daftar-dok">
-              {edisi.map((e) => (
-                <li key={e.tahun} className="kaca">
+              {edisi.map((e, i) => (
+                <li key={e.tahun} className="kaca" data-muncul="naik" style={{ "--urutan": i }}>
                   <div><h3>Curation {e.tahun}</h3><p>{e.nama}</p></div>
                   <Link to={`/curation/${e.tahun}`} className="tautan-panah">View documents <ArrowRight size={16} /></Link>
                 </li>
@@ -47,7 +47,7 @@ export function CurationYear() {
           ) : (
             <ol className="kurasi">
               {butir.map((b, i) => (
-                <li key={b.nomor ?? i}>
+                <li key={b.nomor ?? i} className="kurasi__butir kaca" data-muncul="naik" style={{ "--urutan": i }}>
                   <h3><span>{String(b.nomor ?? i + 1).padStart(2, "0")}</span>{b.butir}</h3>
                   <ul>
                     {(b.berkas ?? []).filter((f) => f.url).map((f) => (

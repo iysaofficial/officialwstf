@@ -8,14 +8,16 @@
  * - Formulir pendaftaran = `daftar.js` dasbor (halaman /homeregist).
  * - Pemenang, publikasi, kurasi, dan galeri juga dari dasbor.
  * - Edisi yang dibaca = edisi yang di-pin di dasbor (IT → APIs). Selama seri
- *   WSTF belum ada / belum di-pin, situs tampil "Coming Soon" dengan logo IYSA.
+ *   WSTF belum ada / belum di-pin, situs tampil "Coming Soon" dengan logo resmi WSTF.
  */
 import { useEffect, useState } from "react";
 
 export const SERI = "WSTF";
 export const API = "https://api-dashboard.iysa.or.id";
 const V1 = `${API}/api/public/v1`;
-/** Logo cadangan selama edisi WSTF belum punya logo resmi di dasbor. */
+/** Logo resmi WSTF. */
+export const LOGO_WSTF = "/logo-wstf.png";
+/** Penyelenggara = Indonesian Young Scientist Association. */
 export const LOGO_IYSA = `${API}/media/coreapps/lembaga/iysa-horizontal-20261115.png`;
 /** Tuan rumah = master mitra "Universitas Pancasila" di dasbor (Kemitraan › Master Data). */
 export const LOGO_TUAN_RUMAH = `${V1}/logo/master-mitra/a5476d03-9dee-428d-9480-4bc7dc0d4ffb`;
@@ -57,7 +59,7 @@ function ambilData() {
   return simpanan;
 }
 
-const AWAL = { memuat: true, identitas: null, keadaan: "tak_diketahui", guidebook: null, kategori: [], jadwal: [], publikasi: [], pemenang: [], logo: LOGO_IYSA };
+const AWAL = { memuat: true, identitas: null, keadaan: "tak_diketahui", guidebook: null, kategori: [], jadwal: [], publikasi: [], pemenang: [], logo: LOGO_WSTF };
 
 /** { memuat, identitas, keadaan, guidebook, kategori, jadwal, publikasi, pemenang, logo } */
 export function usePendaftaran() {
@@ -67,8 +69,8 @@ export function usePendaftaran() {
     ambilData().then((d) => {
       if (!hidup) return;
       const id = d.identitas;
-      // Logo edisi → logo IYSA (logo resmi WSTF belum ada).
-      setHasil({ memuat: false, ...d, keadaan: keadaanPendaftaran(id), logo: id?.logo || LOGO_IYSA });
+      // Logo edisi di dasbor → logo resmi WSTF lokal.
+      setHasil({ memuat: false, ...d, keadaan: keadaanPendaftaran(id), logo: id?.logo || LOGO_WSTF });
     });
     return () => { hidup = false; };
   }, []);
