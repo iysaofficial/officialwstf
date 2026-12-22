@@ -71,34 +71,34 @@ export default function KotaJakarta() {
     <svg className="kota" viewBox={`0 0 ${L} ${T}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="kota-jauh" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--kota-jauh-1, #3a2d57)" }} />
-          <stop offset="1" style={{ stopColor: "var(--kota-jauh-2, #261d3a)" }} />
+          <stop offset="0" style={{ stopColor: "var(--kota-jauh-1, #4d2324)" }} />
+          <stop offset="1" style={{ stopColor: "var(--kota-jauh-2, #311516)" }} />
         </linearGradient>
         <linearGradient id="kota-dekat" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--kota-dekat-1, #1a1426)" }} />
-          <stop offset="1" style={{ stopColor: "var(--kota-dekat-2, #120d1c)" }} />
+          <stop offset="0" style={{ stopColor: "var(--kota-dekat-1, #240f10)" }} />
+          <stop offset="1" style={{ stopColor: "var(--kota-dekat-2, #150809)" }} />
         </linearGradient>
         <radialGradient id="kota-cahaya" cx="0.55" cy="1" r="0.75">
-          <stop offset="0" style={{ stopColor: "var(--kota-pendar, rgba(155,126,214,.45))" }} />
-          <stop offset="1" stopColor="rgba(155,126,214,0)" />
+          <stop offset="0" style={{ stopColor: "var(--kota-pendar, rgba(196,81,75,.42))" }} />
+          <stop offset="1" style={{ stopColor: "var(--kota-pendar-nol, rgba(196,81,75,0))" }} />
         </radialGradient>
         <linearGradient id="monas-badan" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" style={{ stopColor: "var(--monas-1, #f3e6d7)" }} />
-          <stop offset=".55" style={{ stopColor: "var(--monas-2, #cdbbe6)" }} />
-          <stop offset="1" style={{ stopColor: "var(--monas-3, #8f78bf)" }} />
+          <stop offset="0" style={{ stopColor: "var(--monas-1, #f7ebe6)" }} />
+          <stop offset=".55" style={{ stopColor: "var(--monas-2, #e5aba7)" }} />
+          <stop offset="1" style={{ stopColor: "var(--monas-3, #b85652)" }} />
         </linearGradient>
         <linearGradient id="monas-sorot" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="rgba(243,230,215,.22)" />
-          <stop offset="1" stopColor="rgba(243,230,215,0)" />
+          <stop offset="0" stopColor="rgba(247,235,230,.22)" />
+          <stop offset="1" stopColor="rgba(247,235,230,0)" />
         </linearGradient>
         <linearGradient id="monas-api" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff7b0" />
-          <stop offset=".5" stopColor="#e4ff3b" />
-          <stop offset="1" stopColor="#d9b21f" />
+          <stop offset="0" stopColor="#fff7cc" />
+          <stop offset=".5" stopColor="#f4be37" />
+          <stop offset="1" stopColor="#d18f10" />
         </linearGradient>
         <radialGradient id="monas-pendar">
-          <stop offset="0" stopColor="rgba(228,255,59,.55)" />
-          <stop offset="1" stopColor="rgba(228,255,59,0)" />
+          <stop offset="0" stopColor="rgba(244,190,55,.55)" />
+          <stop offset="1" stopColor="rgba(244,190,55,0)" />
         </radialGradient>
       </defs>
 
@@ -124,8 +124,8 @@ export default function KotaJakarta() {
           <path d="M1175 43 L1176.5 36 H1183.5 L1185 43 Z" />
         </g>
         {/* garis bayangan di sisi kanan tugu dan cawan: kesan bersudut */}
-        <path d="M1180 253 L1180 56 L1185.5 56 L1192 253 Z" fill="#1c1528" opacity=".28" />
-        <path d="M1180 285 L1180 258 H1256 L1240 285 Z" fill="#1c1528" opacity=".22" />
+        <path d="M1180 253 L1180 56 L1185.5 56 L1192 253 Z" fill="#1a0d0e" opacity=".28" />
+        <path d="M1180 285 L1180 258 H1256 L1240 285 Z" fill="#1a0d0e" opacity=".22" />
         <path className="monas__api" d="M1180 4 C1186 11 1192 18 1190 26 C1189 31 1186 35 1180 36 C1174 35 1171 31 1170 26 C1168 18 1174 11 1180 4 Z" fill="url(#monas-api)" />
       </g>
 

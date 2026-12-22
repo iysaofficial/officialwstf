@@ -23,7 +23,7 @@ export default function Konstelasi() {
       }));
     };
     // warna dari CSS (--konst-garis "r,g,b", --konst-titik), jadi ikut mode terang/gelap
-    let garis = "214,200,240", warnaTitik = "rgba(228,255,59,0.75)";
+    let garis = "235,195,192", warnaTitik = "rgba(244,190,55,0.75)";
     const bacaWarna = () => {
       const cs = getComputedStyle(kanvas);
       garis = cs.getPropertyValue("--konst-garis").trim() || garis;
