@@ -17,8 +17,8 @@ export default function News() {
             <Kosong judul="No news yet">Announcements and press coverage will appear here.</Kosong>
           ) : (
             <div className="berita">
-              {item.map((n) => (
-                <a key={n.id ?? n.link} href={n.link} target="_blank" rel="noreferrer" className="berita__kartu kaca">
+              {item.map((n, i) => (
+                <a key={n.id ?? n.link} href={n.link} target="_blank" rel="noreferrer" className="berita__kartu kaca" data-muncul="skala" style={{ "--urutan": i }}>
                   {n.gambar && <img src={n.gambar} alt="" loading="lazy" />}
                   <span className="berita__sumber">{SUMBER[n.jenis] ?? n.jenis}</span>
                   <h3>{n.judul}</h3>

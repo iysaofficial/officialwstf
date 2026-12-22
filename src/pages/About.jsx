@@ -13,7 +13,7 @@ export default function About() {
       </KepalaHalaman>
       <section className="seksi">
         <div className="wadah dua">
-          <div className="prosa">
+          <div className="prosa" data-muncul="kiri">
             <h2>What happens at the fair</h2>
             <p>
               Teams register their project, submit the required documents, and present their work to judges drawn
@@ -25,7 +25,7 @@ export default function About() {
               guidebook, published on this site.
             </p>
           </div>
-          <div className="prosa">
+          <div className="prosa" data-muncul="kanan">
             <h2>Venue</h2>
             <p>Universitas Pancasila, Jl. Lenteng Agung Raya No. 56, Srengseng Sawah, Jagakarsa, South Jakarta 12640, Indonesia.</p>
             <div className="peta kaca">

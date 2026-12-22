@@ -10,7 +10,7 @@ export default function Gallery() {
       <KepalaHalaman label="Gallery" judul="Photo Gallery">Photos from WSTF, uploaded by the IYSA publication team.</KepalaHalaman>
       <section className="seksi">
         <div className="wadah">
-          <div data-iysa-dokumentasi={SERI.toLowerCase()} data-iysa-bahasa="en" data-iysa-warna="#8B2623">
+          <div data-iysa-dokumentasi={SERI.toLowerCase()} data-iysa-bahasa="en" data-iysa-warna="#95312E">
             <Kosong judul="No photos yet">Photos will be published after the event.</Kosong>
           </div>
         </div>

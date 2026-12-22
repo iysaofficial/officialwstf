@@ -33,8 +33,8 @@ export default function Winners() {
                 </div>
               )}
               <ul className="daftar-dok">
-                {dok.map((d) => (
-                  <li key={d.id} className="kaca">
+                {dok.map((d, i) => (
+                  <li key={d.id} className="kaca" data-muncul="naik" style={{ "--urutan": i }}>
                     <div>
                       <h3>{d.title}</h3>
                       <p>{[MODA[d.mode], d.level, d.category].filter(Boolean).join(" · ")}</p>
